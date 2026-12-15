@@ -42,6 +42,8 @@ a.app i{margin-left:auto;font-style:normal;font-size:1.6rem;color:var(--c)}
 .qrin{text-align:center;padding:10px 0 4px}.qrin img{width:220px;max-width:70%;height:auto}
 .qrin p{margin:6px 0;color:var(--mut);font-size:.92rem}
 .qrin button{background:var(--az);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:.95rem;cursor:pointer}
+.qrbox ol{margin:8px 0 4px;padding-left:22px}.qrbox li{margin:4px 0}.qrbox h3{font-size:1rem;margin:10px 0 2px}
+.aviso{background:#fff6dd;border:1px solid #f0d58a;border-radius:12px;padding:8px 12px;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -63,6 +65,11 @@ a.app i{margin-left:auto;font-style:normal;font-size:1.6rem;color:var(--c)}
 <img src="apps/asma.png" alt=""><div><b>Asma</b><span>Crise de asma, inaladores e câmara expansora, Educação Física.</span></div><i>›</i></a>
 </nav>
 </main>
+<section class="qrbox" id="como"><details><summary>⬇ Como instalar no telemóvel</summary>
+<p class="aviso" id="avisoapp" hidden>Parece que abriu o portal dentro de outra app (leitor de QR code, WhatsApp…). Aí não é possível instalar: abra-o primeiro no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone), pelo menu <b>⋮</b> ou <b>…</b> → “Abrir no navegador”.</p>
+<h3>Android (Chrome)</h3><ol><li>Abra <b>portal-nse.vercel.app</b> no Chrome.</li><li>Toque em <b>⬇ Instalar</b>, no topo da página, ou no menu <b>⋮</b> → “Instalar app” / “Adicionar ao ecrã principal”.</li></ol>
+<h3>iPhone (Safari)</h3><ol><li>Abra <b>portal-nse.vercel.app</b> no Safari.</li><li>Toque em <b>Partilhar</b> (quadrado com seta) → “Adicionar ao ecrã principal”.</li></ol>
+</details></section>
 <section class="qrbox"><details><summary>📱 QR code e link do portal</summary><div class="qrin">
 <img src="qr-portal-nse.svg" alt="QR code do portal: portal-nse.vercel.app">
 <p>Mostre este código a um colega: basta apontar a câmara do telemóvel.<br><b>portal-nse.vercel.app</b></p>
@@ -74,6 +81,8 @@ let DP=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;document.getElementById('inst').hidden=false});
 function instalar(){if(!DP)return;DP.prompt();DP.userChoice.finally(()=>{DP=null;document.getElementById('inst').hidden=true})}
 function partilhar(){const u='https://portal-nse.vercel.app';if(navigator.share)navigator.share({title:'Necessidades de Saúde Especiais na escola',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>alert('Link copiado: '+u))}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)document.getElementById('como').hidden=true;
+if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)|GSA\/|Lens/i.test(navigator.userAgent))document.getElementById('avisoapp').hidden=false;
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 </body>
