@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Necessidades de Saúde Especiais na escola</title>
+<meta name="description" content="Guias rápidos para assistentes operacionais: diabetes tipo 1, alergias alimentares e epilepsia na escola.">
+<meta name="theme-color" content="#1d5b94">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Saúde na escola">
+<style>
+:root{--bg:#f2f5f9;--card:#fff;--tx:#18222b;--mut:#5a6872;--bd:#d6dee6;--az:#1d5b94;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.4}
+.top{background:var(--az);color:#fff;padding:16px 16px 22px;border-radius:0 0 24px 24px}
+.in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border-radius:14px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+h1{font-size:1.3rem;margin:0;line-height:1.2}
+.top p{margin:4px 0 0;font-size:.92rem;opacity:.9}
+.inst{margin-left:auto;flex:none;background:#fff;color:var(--az);border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:18px 14px 8px}
+.intro{color:var(--mut);margin:0 0 14px;font-size:.98rem}
+.apps{display:grid;gap:14px}
+@media(min-width:640px){.apps{grid-template-columns:repeat(3,1fr)}}
+a.app{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--bd);border-left:8px solid var(--c);border-radius:18px;padding:14px;color:inherit;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:transform .1s}
+@media(min-width:640px){a.app{flex-direction:column;text-align:center;border-left-width:1px;border-top:8px solid var(--c);padding:20px 14px}}
+a.app:active{transform:scale(.98)}
+a.app img{width:72px;height:72px;border-radius:18px;flex:none}
+a.app b{display:block;font-size:1.1rem;color:var(--c)}
+a.app span{display:block;color:var(--mut);font-size:.92rem;margin-top:3px}
+a.app i{margin-left:auto;font-style:normal;font-size:1.6rem;color:var(--c)}
+@media(min-width:640px){a.app i{display:none}}
+.foot{max-width:760px;margin:22px auto 30px;padding:0 16px;color:var(--mut);font-size:.82rem;text-align:center}
+.foot b{color:var(--tx)}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<img class="logo" src="icon-192.png" alt="" aria-hidden="true">
+<div><h1>Necessidades de Saúde Especiais na escola</h1><p>Guias rápidos para assistentes operacionais · Saúde Escolar UCC Loures</p></div>
+<button id="inst" class="inst" hidden onclick="instalar()">⬇ Instalar</button>
+</div></header>
+<main>
+<p class="intro">Escolha o guia do aluno de que precisa.</p>
+<nav class="apps">
+<a class="app" style="--c:#2e7d4f" href="https://diabetesnaescola-uccloures.vercel.app" target="_blank" rel="noopener">
+<img src="apps/diabetes.png" alt=""><div><b>Diabetes tipo 1</b><span>Hipoglicemia, hiperglicemia, insulina e contagem de hidratos de carbono.</span></div><i>›</i></a>
+<a class="app" style="--c:#1f6f66" href="https://alergiasalimentares.vercel.app" target="_blank" rel="noopener">
+<img src="apps/alergias.png" alt=""><div><b>Alergias alimentares</b><span>Anafilaxia, caneta de adrenalina, doença celíaca e contaminação cruzada.</span></div><i>›</i></a>
+<a class="app" style="--c:#5b3a9b" href="https://epilepsia-escola.vercel.app" target="_blank" rel="noopener">
+<img src="apps/epilepsia.png" alt=""><div><b>Epilepsia</b><span>Crises epiléticas, medicamento de emergência e posição lateral de segurança.</span></div><i>›</i></a>
+</nav>
+</main>
+<p class="foot"><b>Consulte sempre o Plano de Saúde Individual (PSI) do aluno.</b><br>Saúde Escolar · UCC Loures. Material de apoio; não substitui o PSI nem a formação.<br>Portal desenvolvido pela Enf.ª Susana Ferreira (Enfermeira Especialista em Enfermagem Comunitária – Saúde Familiar) · UCC Loures – Saúde Escolar.</p>
+<script>
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;document.getElementById('inst').hidden=false});
+function instalar(){if(!DP)return;DP.prompt();DP.userChoice.finally(()=>{DP=null;document.getElementById('inst').hidden=true})}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
