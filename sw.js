@@ -1,6 +1,6 @@
 // Funciona sem rede: guarda o portal e usa sempre a versão mais recente quando há rede.
-const C='portal-nse-v3';
-const BASE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','apps/diabetes.png','apps/alergias.png','apps/epilepsia.png','qr-portal-nse.svg'];
+const C='portal-nse-v4';
+const BASE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','apps/diabetes.png','apps/alergias.png','apps/epilepsia.png','apps/asma.png','qr-portal-nse.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(BASE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
